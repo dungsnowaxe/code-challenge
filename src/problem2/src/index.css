@@ -1,0 +1,351 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --font-heading: var(--font-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Glass */
+  --color-glass-bg: var(--glass-bg);
+  --color-glass-strong: var(--glass-strong);
+  --color-glass-inset: var(--glass-inset);
+  --color-glass-border: var(--glass-border);
+  --color-glass-highlight: var(--glass-highlight);
+
+  /* Aurora ambience */
+  --color-aurora-1: var(--aurora-1);
+  --color-aurora-2: var(--aurora-2);
+  --color-aurora-3: var(--aurora-3);
+  --color-aurora-4: var(--aurora-4);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --animate-aurora-a: aurora-a 26s ease-in-out infinite alternate;
+  --animate-aurora-b: aurora-b 34s ease-in-out infinite alternate;
+  --animate-border-beam: border-beam var(--duration, 8s) infinite linear;
+}
+
+/*
+ * Light theme — warm cream and apricot, inspired by editorial mobile cards.
+ */
+:root {
+  --background: oklch(0.945 0.055 72);
+  --foreground: oklch(0.27 0.028 48);
+  --card: oklch(1 0 0 / 55%);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.99 0.018 72 / 94%);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.66 0.205 39);
+  --primary-foreground: oklch(0.99 0.015 70);
+  --secondary: oklch(0.8 0.075 57 / 30%);
+  --secondary-foreground: oklch(0.42 0.065 48);
+  --muted: oklch(0.52 0.04 58 / 12%);
+  --muted-foreground: oklch(0.46 0.035 55);
+  --accent: oklch(0.82 0.09 58 / 38%);
+  --accent-foreground: oklch(0.42 0.065 48);
+  --destructive: oklch(0.57 0.2 29);
+  --success: oklch(0.58 0.14 152);
+  --border: oklch(0.54 0.05 58 / 20%);
+  --input: oklch(0.54 0.05 58 / 22%);
+  --ring: oklch(0.66 0.205 39 / 42%);
+  --radius: 1.05rem;
+
+  /* Glass */
+  --glass-bg: oklch(1 0.012 70 / 58%);
+  --glass-strong: oklch(0.995 0.018 70 / 90%);
+  --glass-inset: oklch(1 0.012 70 / 48%);
+  --glass-border: oklch(1 0.012 70 / 68%);
+  --glass-highlight: oklch(1 0 0 / 85%);
+  --glass-edge: linear-gradient(
+    160deg,
+    oklch(1 0 0 / 100%),
+    oklch(1 0 0 / 45%) 35%,
+    oklch(0.62 0.075 55 / 24%) 70%,
+    oklch(1 0 0 / 70%)
+  );
+  --glass-topline: 70%;
+  --glass-innershine: 26%;
+  --glass-sheen: 20%;
+  --glass-specular: 14%;
+  --well-top: 15%;
+  --well-bottom: 45%;
+  --glass-shadow:
+    0 24px 50px -24px oklch(0.49 0.08 48 / 32%), 0 7px 18px -10px oklch(0.49 0.08 48 / 16%);
+
+  /* Peach, papaya and butter light the glass refracts */
+  --aurora-1: oklch(0.85 0.105 54);
+  --aurora-2: oklch(0.82 0.11 35);
+  --aurora-3: oklch(0.88 0.07 78);
+  --aurora-4: oklch(0.82 0.09 12);
+  --aurora-opacity: 0.48;
+
+  /* Traveling card border beam */
+  --beam-from: oklch(0.72 0.16 47);
+  --beam-to: oklch(0.76 0.12 18);
+}
+
+/* Dark theme — a warm espresso version of the same apricot material. */
+.dark {
+  --background: oklch(0.18 0.028 48);
+  --foreground: oklch(0.95 0.02 70);
+  --card: oklch(1 0 0 / 5%);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.23 0.03 48 / 94%);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.72 0.18 43);
+  --primary-foreground: oklch(0.2 0.03 48);
+  --secondary: oklch(0.77 0.08 55 / 15%);
+  --secondary-foreground: oklch(0.92 0.03 70);
+  --muted: oklch(0.88 0.025 68 / 10%);
+  --muted-foreground: oklch(0.75 0.025 70);
+  --accent: oklch(0.78 0.11 43 / 16%);
+  --accent-foreground: oklch(0.92 0.03 70);
+  --destructive: oklch(0.7 0.18 30);
+  --success: oklch(0.76 0.15 152);
+  --border: oklch(0.88 0.045 68 / 15%);
+  --input: oklch(0.88 0.045 68 / 20%);
+  --ring: oklch(0.72 0.18 43 / 55%);
+  --radius: 1.05rem;
+
+  /* Glass */
+  --glass-bg: oklch(0.27 0.04 48 / 42%);
+  --glass-strong: oklch(0.22 0.032 48 / 88%);
+  --glass-inset: oklch(0.16 0.022 48 / 44%);
+  --glass-border: oklch(0.92 0.04 70 / 18%);
+  --glass-highlight: oklch(1 0.03 70 / 20%);
+  --glass-edge: linear-gradient(
+    160deg,
+    oklch(1 0 0 / 55%),
+    oklch(1 0 0 / 12%) 38%,
+    oklch(0 0 0 / 55%) 72%,
+    oklch(0.85 0.1 32 / 32%)
+  );
+  --glass-topline: 45%;
+  --glass-innershine: 14%;
+  --glass-sheen: 10%;
+  --glass-specular: 9%;
+  --well-top: 42%;
+  --well-bottom: 14%;
+  --glass-shadow: 0 28px 64px -24px oklch(0 0 0 / 60%), 0 6px 20px -8px oklch(0 0 0 / 35%);
+
+  /* Ember light the glass refracts */
+  --aurora-1: oklch(0.57 0.15 45);
+  --aurora-2: oklch(0.53 0.14 25);
+  --aurora-3: oklch(0.6 0.11 68);
+  --aurora-4: oklch(0.5 0.11 8);
+  --aurora-opacity: 0.52;
+
+  /* Traveling card border beam */
+  --beam-from: oklch(0.77 0.16 48);
+  --beam-to: oklch(0.73 0.16 20);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    color-scheme: light;
+  }
+  .dark html,
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Glass utilities                                                     */
+/*                                                                     */
+/* Frosted translucent panel with a gradient hairline border, a        */
+/* diagonal sheen and a pointer-tracked specular glaze. Needs tonal    */
+/* variation behind it (see the aurora layer) for the blur to read     */
+/* as glass.                                                           */
+/* ------------------------------------------------------------------ */
+
+@utility glass {
+  position: relative;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--glass-bg), var(--glass-bg)) padding-box,
+    var(--glass-edge) border-box;
+  -webkit-backdrop-filter: blur(40px) saturate(1.8) brightness(1.02);
+  backdrop-filter: blur(40px) saturate(1.8) brightness(1.02);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / var(--glass-topline, 55%)),
+    inset 0 -1px 0 oklch(0 0 0 / 18%),
+    inset 0 14px 26px -18px oklch(1 0 0 / var(--glass-innershine, 22%)),
+    var(--glass-shadow);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(160deg, oklch(1 0 0 / var(--glass-sheen, 14%)), transparent 36%);
+  }
+
+  /* Specular glaze that follows the pointer — the "liquid" tell. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      26rem circle at var(--glass-mx, 50%) var(--glass-my, -20%),
+      oklch(1 0 0 / var(--glass-specular, 10%)),
+      transparent 55%
+    );
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+
+  &:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Inner wells: glass slabs recessed into the panel (inverted bevel). */
+@utility glass-inset {
+  border: 1px solid var(--glass-border);
+  background: var(--glass-inset);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 9px 18px -14px oklch(0 0 0 / calc(var(--well-top, 16%) + 8%)),
+    inset 0 -1px 0 oklch(1 0 0 / var(--well-bottom, 30%));
+}
+
+@utility glass-menu {
+  position: relative;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--glass-strong), var(--glass-strong)) padding-box,
+    var(--glass-edge) border-box;
+  -webkit-backdrop-filter: blur(30px) saturate(1.8);
+  backdrop-filter: blur(30px) saturate(1.8);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / var(--glass-topline, 55%)),
+    var(--glass-shadow);
+}
+
+/* Aurora orbs drifting behind the glass. */
+@utility glass-glow {
+  position: absolute;
+  border-radius: 9999px;
+  opacity: var(--aurora-opacity, 0.5);
+  will-change: transform, filter;
+  pointer-events: none;
+}
+
+/* Fine noise overlay — subtle texture for the glass material. */
+@utility noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dark .noise-overlay {
+  opacity: 0.05;
+}
+
+/* ------------------------------------------------------------------ */
+/* Keyframes                                                           */
+/* ------------------------------------------------------------------ */
+
+@keyframes aurora-a {
+  0% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+    filter: blur(90px) hue-rotate(0deg);
+  }
+  50% {
+    transform: translate3d(7%, 6%, 0) scale(1.12);
+    filter: blur(90px) hue-rotate(35deg);
+  }
+  100% {
+    transform: translate3d(-2%, 10%, 0) scale(0.96);
+    filter: blur(90px) hue-rotate(-15deg);
+  }
+}
+
+@keyframes aurora-b {
+  0% {
+    transform: translate3d(6%, 5%, 0) scale(1.06);
+    filter: blur(90px) hue-rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-8%, -5%, 0) scale(0.92);
+    filter: blur(90px) hue-rotate(-30deg);
+  }
+  100% {
+    transform: translate3d(3%, -10%, 0) scale(1.15);
+    filter: blur(90px) hue-rotate(15deg);
+  }
+}
+
+@keyframes border-beam {
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+/* Slim scrollbar inside the token list. */
+@utility scroll-slim {
+  scrollbar-width: thin;
+  scrollbar-color: var(--input) transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--input);
+    border-radius: 9999px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
